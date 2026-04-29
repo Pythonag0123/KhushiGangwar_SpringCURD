@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student CRUD</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Student CRUD (JDBC + Spring Boot)</h1>
+      <p class="muted">Frontend: HTML/CSS/JS — Backend: <code>/students</code></p>
+    </header>
+
+    <section class="card">
+      <h2>API Base URL</h2>
+      <div class="row">
+        <input id="baseUrl" class="input" type="text" value="http://localhost:8080" />
+        <button id="saveBaseUrl" class="btn" type="button">Save</button>
+      </div>
+      <p class="muted">If your backend runs on another port, change it here.</p>
+    </section>
+
+    <section class="card">
+      <div class="row row-between">
+        <h2 id="formTitle">Create Student</h2>
+        <div class="row">
+          <span class="pill" id="editPill" hidden>Editing ID: <strong id="editId">-</strong></span>
+          <button id="cancelEdit" class="btn btn-secondary" type="button" hidden>Cancel</button>
+        </div>
+      </div>
+
+      <form id="studentForm" class="grid">
+        <label class="field">
+          <span>Name</span>
+          <input id="name" class="input" type="text" required />
+        </label>
+        <label class="field">
+          <span>Email</span>
+          <input id="email" class="input" type="email" required />
+        </label>
+        <label class="field">
+          <span>Course</span>
+          <input id="course" class="input" type="text" required />
+        </label>
+
+        <div class="row">
+          <button id="submitBtn" class="btn" type="submit">Create</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="row row-between">
+        <h2>Students</h2>
+        <div class="row">
+          <button id="refresh" class="btn btn-secondary" type="button">Refresh</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Course</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentsTbody">
+            <tr><td colspan="5" class="muted">No data loaded.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Fetch Student by ID</h2>
+      <div class="row">
+        <input id="fetchId" class="input" type="number" min="1" placeholder="Enter ID" />
+        <button id="fetchBtn" class="btn btn-secondary" type="button">Fetch</button>
+      </div>
+      <pre id="fetchResult" class="pre"></pre>
+    </section>
+
+    <section class="card">
+      <h2>Result</h2>
+      <pre id="result" class="pre"></pre>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

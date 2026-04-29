@@ -1,0 +1,39 @@
+### Java / Maven / Spring Boot
+**/target/
+**/build/
+**/.gradle/
+
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+### Logs
+logs/
+**/logs/
+
+### OS
+.DS_Store
+Thumbs.db
+
+### IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+
+.vscode/
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
+
+### Env
+.env
+.env.*
+
+### Misc
+*.swp
+*.swo
+*~
